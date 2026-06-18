@@ -1,0 +1,114 @@
+.sectionInner { max-width: 1400px; margin: 0 auto; width: 100%; }
+
+.titleStrip { margin-bottom: 28px; }
+.titleLabel { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 4px; }
+.titleBig { font-family: var(--font-display); font-size: clamp(30px, 5vw, 52px); letter-spacing: 0.01em; color: var(--accent); text-shadow: 0 2px 20px var(--accent-glow); line-height: 1; }
+
+/* ---- Education cards row ---- */
+.eduGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+
+.eduCard {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: var(--radius-md); padding: 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+
+.eduIcon {
+  width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+  color: var(--accent); background: var(--accent-soft); border-radius: 10px; flex-shrink: 0;
+}
+
+.eduContent { display: flex; flex-direction: column; gap: 2px; flex: 1; position: relative; z-index: 1; }
+
+.eduDate {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 10px;
+  font-weight: 600; color: var(--accent); font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+
+.eduDegree { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+.eduSchool { font-size: 12px; color: var(--text-secondary); }
+.eduLoc { font-size: 11px; color: var(--text-tertiary); }
+
+.eduAccent {
+  position: absolute; right: 0; top: 16px; bottom: 16px;
+  width: 3px; background: var(--accent); opacity: 0;
+  border-radius: 3px 0 0 3px; transition: opacity 0.2s;
+}
+.eduCard:hover .eduAccent { opacity: 0.5; }
+
+/* ---- Bottom grid ---- */
+.bottomGrid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+
+.colTitle {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 14px;
+}
+.colTitle svg { color: var(--accent); }
+.count { font-size: 12px; color: var(--text-tertiary); font-weight: 400; }
+
+/* ---- Certificates ---- */
+.certCol { display: flex; flex-direction: column; }
+
+.certList { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.certList::-webkit-scrollbar { width: 4px; }
+.certList::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 2px; }
+
+.certItem {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 14px; background: var(--card-bg);
+  border: 1px solid var(--card-border); border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.certDot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  flex-shrink: 0; margin-top: 6px; opacity: 0.5;
+}
+
+.certName { display: block; font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 1px; }
+.certMeta { font-size: 10px; color: var(--text-tertiary); }
+
+.showMore {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 10px; padding: 10px; font-family: var(--font-display); font-size: 13px;
+  font-weight: 600; color: var(--accent); background: var(--accent-soft);
+  border-radius: 10px; transition: all 0.2s;
+}
+.showMore:hover { background: var(--accent); color: #fff; }
+
+/* ---- Currently Learning ---- */
+.rightCol { display: flex; flex-direction: column; }
+
+.learningList { display: flex; flex-direction: column; gap: 10px; }
+
+.learningCard {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 18px; background: var(--card-bg);
+  border: 2px solid var(--card-border); border-radius: var(--radius-md);
+  transition: all 0.2s;
+}
+
+.learningIcon { font-size: 28px; flex-shrink: 0; line-height: 1; }
+
+.learningName { font-family: var(--font-display); font-size: 16px; color: var(--text-primary); margin-bottom: 2px; }
+.learningMeta { font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 4px; }
+.learningStatus {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; color: #22c55e;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1000px) {
+  .bottomGrid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 768px) {
+  .eduGrid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 500px) {
+  .eduCard { flex-direction: column; align-items: flex-start; gap: 12px; }
+}

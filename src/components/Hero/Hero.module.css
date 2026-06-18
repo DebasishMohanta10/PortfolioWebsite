@@ -1,0 +1,396 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.spotlight {
+  position: absolute; inset: 0;
+  background: radial-gradient(800px circle at calc(var(--x, 0.5) * 100%) calc(var(--y, 0.5) * 100%), var(--accent-glow), transparent 50%);
+  pointer-events: none; z-index: 0; opacity: 0.7;
+}
+
+.webCornerTL {
+  position: absolute; top: 0; left: 0;
+  width: 200px; height: 200px; z-index: 0; opacity: 0.6;
+}
+
+.content {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+  max-width: 1400px; margin: 0 auto; width: 100%;
+}
+
+.leftCol { display: flex; flex-direction: column; gap: 0; }
+
+.emblem span { font-size: 32px; filter: drop-shadow(0 0 10px var(--accent-glow)); display: block; }
+
+.greeting {
+  font-family: var(--font-display); font-size: clamp(14px, 1.8vw, 16px);
+  letter-spacing: 0.06em; color: var(--text-secondary); margin-top: 8px;
+}
+
+.name { display: flex; flex-direction: column; margin: 8px 0 12px; line-height: 0.9; }
+
+.firstName {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 84px); letter-spacing: 0.01em;
+  color: var(--text-primary); text-transform: uppercase;
+}
+
+.lastName {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7.5vw, 92px); letter-spacing: 0.01em;
+  color: var(--accent); text-transform: uppercase;
+  text-shadow: 0 0 50px var(--accent-glow); margin-top: -6px;
+}
+
+.tagWrap { display: flex; align-items: center; gap: 4px; min-height: 28px; margin-bottom: 10px; }
+
+.tagQuote { font-family: Georgia, serif; font-size: 20px; color: var(--accent); opacity: 0.5; }
+
+.tag {
+  font-size: clamp(13px, 1.6vw, 15px); font-weight: 600;
+  font-style: italic; color: var(--accent-blue);
+}
+
+.role { font-size: 15px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 12px; }
+
+.bio {
+  font-size: 15px; line-height: 1.65; color: var(--text-secondary);
+  max-width: 520px; margin-bottom: 24px;
+}
+
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.btnRed {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; font-family: var(--font-display); font-size: 16px;
+  letter-spacing: 0.03em; color: #fff; background: var(--accent);
+  border-radius: 12px; transition: all 0.2s; text-decoration: none;
+}
+.btnRed:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--accent-glow); }
+
+.btnBlue {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; font-family: var(--font-display); font-size: 16px;
+  letter-spacing: 0.03em; color: #fff; background: var(--accent-blue);
+  border-radius: 12px; transition: all 0.2s;
+}
+.btnBlue:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26, 35, 126, 0.3); }
+
+.social { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--text-tertiary); }
+.social a:hover { color: var(--accent); }
+.socialDot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-tertiary); opacity: 0.3; }
+
+/* Right - CV Image */
+.rightCol {
+  display: flex; justify-content: center; align-items: center;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%; max-width: 360px;
+  aspect-ratio: 3/4;
+  transition: transform 0.3s ease;
+}
+.imageContainer:hover {
+  transform: translateY(-4px);
+}
+
+/* ---- Spider-Man throwing web scene ---- */
+.spideyScene {
+  position: absolute;
+  inset: -60px -40px -60px -80px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Spider-Man figure — positioned bottom-left behind image */
+.spideyFigure {
+  position: absolute;
+  bottom: 20px;
+  left: -30px;
+  width: 100px;
+  height: 160px;
+  z-index: 1;
+  filter: drop-shadow(0 0 12px rgba(196, 30, 30, 0.4));
+  animation: spideySwing 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+@keyframes spideySwing {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-8px); }
+}
+
+/* Web net overlay */
+.webNet {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Subtle red glow behind image */
+.imageGlow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 30% 80%, var(--accent-glow) 0%, transparent 60%);
+  z-index: 0;
+  filter: blur(20px);
+}
+
+/* ---- Image frame ---- */
+.imageFrame {
+  position: relative; z-index: 2;
+  width: 100%; height: 100%;
+  border-radius: 22px; overflow: hidden;
+  background: var(--card-bg);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.25),
+    0 0 0 1px rgba(196,30,30,0.08),
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+  transition: box-shadow 0.4s ease;
+  isolation: isolate;
+}
+.imageContainer:hover .imageFrame {
+  box-shadow:
+    0 28px 80px rgba(0,0,0,0.35),
+    0 0 40px var(--accent-glow),
+    0 0 0 1px rgba(196,30,30,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.image {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+.imageContainer:hover .image {
+  transform: scale(1.02);
+}
+
+/* ---- Shine sweep on hover ---- */
+.shine {
+  position: absolute; inset: 0; z-index: 5;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255,255,255,0.08) 45%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.08) 55%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.imageContainer:hover .shine {
+  transform: translateX(100%);
+}
+
+/* ---- Scan lines ---- */
+.scanLines {
+  position: absolute; inset: 0; z-index: 3;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px
+  );
+  pointer-events: none;
+}
+
+/* ---- Top reflection ---- */
+.topReflection {
+  position: absolute; top: 0; left: 0; right: 0; height: 35%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.04), transparent);
+  z-index: 4; pointer-events: none;
+}
+
+/* ---- Bottom fade ---- */
+.bottomFade {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 35%;
+  background: linear-gradient(to top, var(--card-bg), transparent);
+  z-index: 4; pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ---- Frame border ---- */
+.frameBorder {
+  position: absolute; inset: 0; border-radius: 22px;
+  border: 1.5px solid transparent;
+  z-index: 6; pointer-events: none;
+  transition: border-color 0.4s ease;
+}
+.imageContainer:hover .frameBorder {
+  border-color: rgba(196, 30, 30, 0.25);
+}
+
+/* ---- Floating badge ---- */
+.floatingBadge {
+  position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 24px;
+  background: var(--card-bg); backdrop-filter: blur(20px);
+  border: 2px solid var(--accent); border-radius: 100px;
+  font-family: var(--font-display); font-size: 13px;
+  letter-spacing: 0.03em; color: var(--text-primary);
+  white-space: nowrap;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2), 0 0 20px var(--accent-glow);
+}
+.badgeDot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #22c55e; box-shadow: 0 0 12px rgba(34,197,94,0.7);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ---- Orbit ring ---- */
+.orbitRing {
+  position: absolute; inset: -30px; z-index: 1; pointer-events: none;
+  border-radius: 50%;
+  border: 1px dashed var(--accent);
+  opacity: 0.12;
+  animation: orbitSpin 20s linear infinite;
+}
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.orbitDot {
+  position: absolute; top: -3px; left: 50%;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ---- Stat chips ---- */
+.chip1, .chip2 {
+  position: absolute; z-index: 3;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px;
+  background: var(--card-bg); backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border); border-radius: 100px;
+  font-family: var(--font-display); font-size: 13px;
+  font-weight: 600; color: var(--text-primary);
+  box-shadow: var(--shadow-md); transition: all 0.3s ease;
+}
+.chip1 { top: 12%; right: -40px; }
+.chip2 { bottom: 30%; left: -42px; }
+.chip1:hover, .chip2:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+.chipIcon { font-size: 18px; }
+
+/* ---- Sparkles (3 dots) ---- */
+.sparkle1, .sparkle2, .sparkle3 {
+  position: absolute; z-index: 4;
+  border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow); pointer-events: none;
+}
+.sparkle1 { top: 6%; right: -14px; width: 5px; height: 5px; }
+.sparkle2 { bottom: 22%; left: -12px; width: 4px; height: 4px; }
+.sparkle3 { top: 40%; right: -20px; width: 3px; height: 3px; }
+
+.scroll {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: var(--font-display); font-size: 11px;
+  letter-spacing: 0.1em; color: var(--text-tertiary); text-transform: uppercase; z-index: 1;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+/* Tablet (769px - 1024px) — stacked but polished for medium screens */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero {
+    min-height: 100vh;
+    padding: 70px 56px 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    text-align: center;
+  }
+
+  .leftCol { order: 2; align-items: center; }
+  .rightCol { order: 1; }
+
+  .imageContainer {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .bio { max-width: 580px; margin-left: auto; margin-right: auto; }
+  .social { justify-content: center; }
+  .ctas { justify-content: center; }
+
+  .firstName { font-size: clamp(44px, 11vw, 64px); }
+  .lastName { font-size: clamp(48px, 11.5vw, 70px); }
+
+  .webTR, .webBL { width: 60px; height: 60px; }
+  .webTR { top: -10px; right: -10px; }
+  .webBL { bottom: -10px; left: -10px; }
+
+  .spideyScene { display: none; }
+  .imageGlow { display: none; }
+  .scanLines { display: none; }
+  .chip1, .chip2 { display: none; }
+  .sparkle1, .sparkle2, .sparkle3 { display: none; }
+  .orbitRing { display: none; }
+  .webCornerTL { display: none; }
+
+  .scroll { bottom: 22px; }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+  .hero { padding: 0 20px; }
+  .content { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .leftCol { order: 2; align-items: center; }
+  .rightCol { order: 1; }
+  .bio { max-width: 100%; }
+  .imageContainer { max-width: 240px; margin: 0 auto; }
+  .social { justify-content: center; }
+  .ctas { justify-content: center; }
+  .webCornerTL { display: none; }
+  .chip1, .chip2 { display: none; }
+  .sparkle1, .sparkle2, .sparkle3 { display: none; }
+  .orbitRing { display: none; }
+  .spideyScene { display: none; }
+  .imageGlow { display: none; }
+  .scanLines { display: none; }
+  .firstName { font-size: clamp(36px, 13vw, 52px); }
+  .lastName { font-size: clamp(38px, 13.5vw, 54px); }
+  .bio { font-size: 13px; }
+  .btnRed, .btnBlue { padding: 12px 24px; font-size: 14px; }
+}
+
+/* Small Mobile (≤400px) */
+@media (max-width: 400px) {
+  .hero { padding: 0 16px; }
+  .content { gap: 24px; }
+  .imageContainer { max-width: 190px; }
+  .firstName { font-size: 34px; }
+  .lastName { font-size: 38px; }
+  .ctas { flex-direction: column; width: 100%; }
+  .btnRed, .btnBlue { width: 100%; justify-content: center; }
+  .floatingBadge { padding: 6px 14px; font-size: 10px; }
+}

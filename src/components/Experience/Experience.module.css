@@ -1,0 +1,78 @@
+.sectionInner { max-width: 1400px; margin: 0 auto; width: 100%; }
+
+.titleStrip {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 28px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent); flex-wrap: wrap; gap: 12px;
+}
+.titleLabel { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 4px; }
+.titleMain { display: flex; gap: 10px; align-items: baseline; }
+.titleSmall { font-family: var(--font-display); font-size: clamp(16px,2vw,20px); letter-spacing: 0.06em; color: var(--text-secondary); }
+.titleBig { font-family: var(--font-display); font-size: clamp(36px,6vw,60px); letter-spacing: 0.01em; color: var(--accent); text-shadow: 0 2px 24px var(--accent-glow); line-height: 1; }
+
+.titleMeta { text-align: right; }
+.metaCompany { font-family: var(--font-display); font-size: 15px; color: var(--accent); display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.metaInfo { font-size: 12px; color: var(--text-tertiary); display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 2px; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; align-items: start; }
+
+/* Left */
+.left { display: flex; flex-direction: column; gap: 16px; }
+
+.highlightRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.highlightItem {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px; background: var(--card-bg);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+  transition: all 0.2s; color: var(--accent);
+}
+.highlightItem:hover { border-color: var(--accent); }
+.hlVal { display: block; font-family: var(--font-display); font-size: 22px; color: var(--accent); line-height: 1; }
+.hlLbl { font-size: 10px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px; background: var(--accent-soft);
+  border: 1px solid rgba(196,30,30,0.1); border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--text-primary); line-height: 1.5;
+}
+.banner span { font-size: 22px; flex-shrink: 0; }
+.banner strong { color: var(--accent); }
+
+/* Right - phases */
+.right { display: flex; }
+
+.phasesGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+
+.phaseCard {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm); padding: 18px;
+  transition: all 0.2s;
+}
+
+.phaseHead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.phaseNum { font-family: var(--font-display); font-size: 28px; color: var(--pc); opacity: 0.25; line-height: 1; }
+.phaseEmoji { font-size: 20px; }
+.phaseTitle { font-family: var(--font-display); font-size: 14px; color: var(--pc); letter-spacing: 0.01em; }
+
+.phasePoints { display: flex; flex-direction: column; gap: 6px; }
+.phasePoints li {
+  font-size: 12px; line-height: 1.45; color: var(--text-secondary);
+  padding-left: 10px; border-left: 2px solid var(--card-border); transition: border-color 0.2s;
+}
+.phaseCard:hover .phasePoints li { border-color: var(--pc); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; gap: 20px; }
+  .left { display: grid; grid-template-columns: 1fr auto; gap: 16px; }
+  .banner { align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .left { grid-template-columns: 1fr; }
+  .phasesGrid { grid-template-columns: 1fr; }
+  .titleMeta { text-align: left; }
+  .metaCompany, .metaInfo { justify-content: flex-start; }
+}

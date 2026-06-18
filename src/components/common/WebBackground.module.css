@@ -1,0 +1,48 @@
+.canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+.bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+
+.cityline {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 100px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-secondary) 0px,
+    var(--bg-secondary) 50px,
+    transparent 50px,
+    transparent 70px,
+    var(--bg-secondary) 70px,
+    var(--bg-secondary) 140px,
+    transparent 140px,
+    transparent 180px,
+    var(--bg-secondary) 180px,
+    var(--bg-secondary) 250px,
+    transparent 250px,
+    transparent 300px
+  );
+  opacity: 0.35;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+}
+
+.particles { position: absolute; inset: 0; }
+
+.particle {
+  position: absolute; top: -50px;
+  animation: floatDown linear infinite;
+  user-select: none; opacity: 0.08;
+}
+
+[data-theme='dark'] .particle { opacity: 0.1; }
+
+@keyframes floatDown {
+  0% { transform: translateY(-50px) rotate(0deg) scale(0.9); }
+  10% { transform: translateY(10vh) rotate(36deg) scale(1.05); }
+  25% { transform: translateY(25vh) rotate(90deg) scale(1); }
+  50% { transform: translateY(50vh) rotate(180deg) scale(0.95); }
+  75% { transform: translateY(75vh) rotate(270deg) scale(1.02); }
+  90% { transform: translateY(90vh) rotate(324deg) scale(0.98); }
+  100% { transform: translateY(105vh) rotate(360deg) scale(0.9); }
+}

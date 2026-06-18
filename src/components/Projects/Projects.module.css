@@ -1,0 +1,36 @@
+.sectionInner { max-width: 1400px; margin: 0 auto; width: 100%; }
+
+.titleStrip {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 28px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent); flex-wrap: wrap; gap: 12px;
+}
+.titleLabel { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 4px; }
+.titleBig { font-family: var(--font-display); font-size: clamp(36px,6vw,60px); letter-spacing: 0.01em; color: var(--accent); text-shadow: 0 2px 24px var(--accent-glow); line-height: 1; }
+.subtitle { font-family: var(--font-display); font-size: 15px; color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.card {
+  position: relative; background: var(--card-bg);
+  border: 1px solid var(--card-border); border-radius: var(--radius-md);
+  padding: 26px; transition: all 0.3s; display: flex; flex-direction: column; gap: 12px;
+  overflow: hidden;
+}
+.webTop { position: absolute; top: 0; left: 16px; right: 16px; height: 2px; background: linear-gradient(to right, var(--accent), var(--accent-blue), var(--accent)); }
+
+.cardHead { display: flex; justify-content: space-between; align-items: flex-start; }
+.folderIcon { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; color: var(--accent); background: var(--accent-soft); border-radius: 10px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft); border-radius: 6px; }
+
+.title { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.01em; color: var(--text-primary); }
+
+.techRow { display: flex; flex-wrap: wrap; gap: 5px; }
+.tech { padding: 3px 9px; font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--accent-blue); background: rgba(26,35,126,0.05); border-radius: 5px; }
+
+.bullets { display: flex; flex-direction: column; gap: 7px; }
+.bullets li { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; color: var(--text-secondary); }
+.star { color: var(--accent); flex-shrink: 0; margin-top: 3px; opacity: 0.4; }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
