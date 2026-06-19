@@ -9,7 +9,7 @@ function getInitialTheme() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {}
-  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
+  if (window.matchMedia?.('(prefers-color-scheme: dark)')?.matches) return 'dark';
   return 'light';
 }
 

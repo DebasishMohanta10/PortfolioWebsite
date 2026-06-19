@@ -122,8 +122,8 @@
 
 /* Tablet and below */
 @media (max-width: 768px) {
-  .nav { padding: 0 20px; height: 60px; }
-  .scrolled { height: 54px; }
+  .nav { padding: 0 20px; height: 60px; --nav-height: 60px; }
+  .scrolled { height: 54px; --nav-height: 54px; }
   .links { display: none; }
   .menuBtn { display: flex; }
 
@@ -135,8 +135,8 @@
 
 /* Small phones */
 @media (max-width: 400px) {
-  .nav { padding: 0 16px; height: 56px; }
-  .scrolled { height: 50px; }
+  .nav { padding: 0 16px; height: 56px; --nav-height: 56px; }
+  .scrolled { height: 50px; --nav-height: 50px; }
 
   .logoWrap { width: 28px; height: 28px; }
   .logoText { font-size: 18px; }
